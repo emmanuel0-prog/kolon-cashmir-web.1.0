@@ -1,0 +1,23 @@
+version: '3.8'
+services:
+  workspace:
+    build: .
+    volumes:
+      - ..:/workspaces/kolon-cashmir:cached
+    command: /bin/sh -c "while sleep 1000; do :; done"
+    ports:
+      - "8000:8000"
+      - "5173:5173"
+    depends_on:
+      - db
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: kolon_db
+      POSTGRES_USER: kolon_user
+      POSTGRES_PASSWORD: kolon_pass
+    restart: unless-stopped
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
